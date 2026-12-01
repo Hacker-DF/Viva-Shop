@@ -180,3 +180,7 @@ input, select, textarea { border-radius: 12px; }
   .kpi strong { font-size: 1.3rem; }
   .admin-toolbar { gap: 6px; }
 }
+
+/* Suppression de compte */
+.btn-danger { background: #D62828; color: #fff; box-shadow: 0 6px 16px rgba(214, 40, 40, .3); }
+.danger-card { border-top: 4px solid #D62828; }

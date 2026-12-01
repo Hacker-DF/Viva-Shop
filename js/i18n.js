@@ -117,6 +117,8 @@ import { INVITE_I18N } from './i18n-invite.js';
 for (const lang of Object.keys(INVITE_I18N)) Object.assign(STRINGS[lang], INVITE_I18N[lang]);
 import { ANN_I18N } from './i18n-ann.js';
 for (const lang of Object.keys(ANN_I18N)) Object.assign(STRINGS[lang], ANN_I18N[lang]);
+import { DELETE_I18N } from './i18n-delete.js';
+for (const lang of Object.keys(DELETE_I18N)) Object.assign(STRINGS[lang], DELETE_I18N[lang]);
 import { PHOTO_I18N } from './i18n-photo.js';
 for (const lang of Object.keys(PHOTO_I18N)) Object.assign(STRINGS[lang], PHOTO_I18N[lang]);
 import { TIERS_I18N } from './i18n-tiers.js';

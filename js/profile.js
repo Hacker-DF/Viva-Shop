@@ -26,6 +26,7 @@ const SECTIONS = {
   'adresses': { get title() { return t('pf.sec.addresses'); } },
   'notifications': { get title() { return t('push.title'); } },
   'inviter': { get title() { return t('inv.title'); } },
+  'supprimer': { get title() { return t('acc.del_title'); } },
   'mot-de-passe': { get title() { return t('pf.sec.password'); } },
 };
 
@@ -141,6 +142,7 @@ async function renderMenu(container, { profile, roles, codes, email }) {
       ${row('#/confidentialite', 'lock', t('pf.row.privacy'))}
       ${row('#/conditions', 'shield', t('pf.row.terms'))}
       ${row('#/support', 'message', t('pf.row.report'), t('pf.row.report_sub'))}
+      ${row('#/compte/supprimer', 'lock', t('acc.del_title'), t('acc.del_sub'))}
     </nav>
 
     <button id="logout" class="btn btn-ghost btn-block logout" type="button">${t('pf.row.logout')}</button>`;
@@ -256,6 +258,35 @@ async function renderSection(container, key, view) {
       if (error) return showMsg(msg, translateError(error), 'error');
       form.reset();
       showMsg(msg, t('id.email_sent'), 'success');
+    });
+    return;
+  }
+
+  if (key === 'supprimer') {
+    container.innerHTML = `${head}
+      <section class="card danger-card">
+        <h2>${t('acc.del_title')}</h2>
+        <p>${t('acc.del_text')}</p>
+        <form id="delete-form" novalidate>
+          <label>${t('acc.del_pw')}<input name="password" type="password" autocomplete="current-password" required></label>
+          <button class="btn btn-danger btn-block" type="submit">${t('acc.del_btn')}</button>
+        </form>
+        <p id="del-msg" class="alert" role="status" hidden></p>
+      </section>`;
+    container.querySelector('#delete-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = container.querySelector('#del-msg');
+      const fd = new FormData(e.currentTarget);
+      const session = await getSession();
+      const { error: pwError } = await supabase.auth.signInWithPassword({
+        email: session.user.email, password: String(fd.get('password') || ''),
+      });
+      if (pwError) return showMsg(msg, t('acc.del_bad_pw'), 'error');
+      const { error } = await supabase.rpc('delete_my_account');
+      if (error) return showMsg(msg, translateError(error), 'error');
+      await supabase.auth.signOut();
+      window.location.hash = '#/accueil';
+      window.location.reload();
     });
     return;
   }

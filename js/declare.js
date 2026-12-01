@@ -116,7 +116,7 @@ export async function render(container) {
     instructions.innerHTML = ch
       ? `<strong>${escapeHtml(METHODS[method].label)}</strong><br>
          ${escapeHtml(t('decl.send_amount'))} <strong>${escapeHtml(formatFcfa(amount))}</strong> ${escapeHtml(t('decl.official_number'))} <strong>${escapeHtml(ch.number)}</strong>.<br>
-         ${escapeHtml(t('decl.beneficiary'))} : <strong>${escapeHtml(ch.beneficiary || t('decl.tbc'))}</strong><br>
+         ${ch.beneficiary ? `${escapeHtml(t('decl.beneficiary'))} : <strong>${escapeHtml(ch.beneficiary)}</strong><br>` : ''}
          <button type="button" class="btn btn-ghost btn-small" id="copy-number">${escapeHtml(t('decl.copy'))}</button>
          <p>${escapeHtml(t('decl.transfer_note'))}</p>
          ${g ? `<p><a class="btn btn-gold btn-small" href="${g.ussdHref}">${escapeHtml(t('decl.dial'))} ${escapeHtml(g.ussd)}</a></p><p>${escapeHtml(g.steps)}</p><p class="hint">${escapeHtml(g.receipt)}</p>` : ''}`

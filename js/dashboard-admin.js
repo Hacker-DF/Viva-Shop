@@ -326,3 +326,4 @@ document.addEventListener('click', async (e) => {
   window.alert(t('db.reset_done'));
   window.location.reload();
 });
+

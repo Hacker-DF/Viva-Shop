@@ -8,7 +8,7 @@
  *
  * ⚠️ Incrémenter CACHE_VERSION à chaque mise à jour des fichiers statiques.
  */
-const CACHE_VERSION = 'v101';
+const CACHE_VERSION = 'v104';
 const CACHE_NAME = `cct-static-${CACHE_VERSION}`;
 
 const STATIC_ASSETS = [
@@ -67,6 +67,7 @@ const STATIC_ASSETS = [
   'js/boot.js',
   'js/reset.js',
   'js/i18n-tiers.js',
+  'js/i18n-delete.js',
   'js/invite.js',
   'js/i18n-del.js',
   'js/journal.js',

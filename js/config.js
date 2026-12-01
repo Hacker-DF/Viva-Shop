@@ -27,8 +27,8 @@ export const APP_CONFIG = {
 
   // Numéros officiels de réception et bénéficiaires
   paymentChannels: [
-    { method: 'Mixx by Yas (TMoney)', number: '+22892061192', beneficiary: 'ABDOUL FAWAD' },
-    { method: 'Moov Money (Flooz)', number: '+22896245556', beneficiary: 'Komlan Suifit' }, // orthographe à confirmer
+    { method: 'Mixx by Yas (TMoney)', number: '+22892622442', beneficiary: 'KOMI SALOMON' },
+    { method: 'Moov Money (Flooz)', number: '+22896245556' },
   ],
 };
 
