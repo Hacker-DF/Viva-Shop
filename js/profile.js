@@ -284,9 +284,10 @@ async function renderSection(container, key, view) {
       if (pwError) return showMsg(msg, t('acc.del_bad_pw'), 'error');
       const { error } = await supabase.rpc('delete_my_account');
       if (error) return showMsg(msg, translateError(error), 'error');
-      await supabase.auth.signOut();
-      window.location.hash = '#/accueil';
-      window.location.reload();
+      // La session a déjà été supprimée côté serveur : on nettoie aussi ce téléphone
+      try { await supabase.auth.signOut({ scope: 'local' }); } catch { /* déjà déconnecté */ }
+      Object.keys(localStorage).filter((k) => k.startsWith('sb-')).forEach((k) => localStorage.removeItem(k));
+      window.location.replace('./index.html#/accueil');
     });
     return;
   }
